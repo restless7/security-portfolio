@@ -33,8 +33,10 @@ const envSchema = z.object({
   // Analytics (server-only)
   VERCEL_ANALYTICS_ID: z.string().optional(),
   
-  // Security monitoring (server-only)
+  // Security monitoring & Watchtower bridge (server-only)
   SECURITY_WEBHOOK_URL: z.string().url().optional(),
+  APEX_WATCHTOWER_URL: z.string().url().optional(),
+  APEX_INTERNAL_SERVICE_SECRET: z.string().min(1).optional(),
 })
 
 export type Environment = z.infer<typeof envSchema>

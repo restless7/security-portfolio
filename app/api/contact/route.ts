@@ -3,6 +3,7 @@ import { contactFormSchema } from '@/app/lib/validations'
 import { UpstashRateLimit } from '@/app/lib/upstash-rate-limit'
 import { sendContactEmails } from '@/app/lib/email'
 import { getPrismaClient } from '@/app/lib/prisma'
+import { forwardToApexWatchtower } from '@/app/lib/watchtower'
 
 export const dynamic = 'force-dynamic'
 
@@ -118,6 +119,18 @@ export async function POST(request: NextRequest) {
         })
       }
     }
+
+    // Step 6.5: Forward to APEX Watchtower & CRM (non-blocking)
+    await forwardToApexWatchtower({
+      sourceSite: 'sentineldev.me',
+      ticketId,
+      name: validatedData.name,
+      email: validatedData.email,
+      company: validatedData.company || undefined,
+      subject: validatedData.subject,
+      message: validatedData.message,
+      clientIp,
+    })
 
     // Fail closed if email delivery failed and nothing was persisted
     if (!emailResult.sent && !persisted) {

@@ -3,6 +3,7 @@ import { z } from "zod"
 import { UpstashRateLimit } from "@/app/lib/upstash-rate-limit"
 import { sendLeadMagnetEmail } from "@/app/lib/email"
 import { getPrismaClient } from "@/app/lib/prisma"
+import { forwardToApexWatchtower } from "@/app/lib/watchtower"
 
 export const dynamic = 'force-dynamic'
 
@@ -192,6 +193,17 @@ export async function POST(request: NextRequest) {
         console.error("Lead DB error:", dbError)
       }
     }
+
+    // Forward to APEX Watchtower & CRM (non-blocking)
+    await forwardToApexWatchtower({
+      sourceSite: 'sentineldev.me',
+      name: [validatedData.firstName, validatedData.lastName].filter(Boolean).join(' ') || validatedData.email.split('@')[0],
+      email: validatedData.email,
+      company: validatedData.company || 'Lead Capture',
+      subject: `Lead Magnet: ${validatedData.leadMagnet} (Score: ${leadScore})`,
+      message: `Source: ${validatedData.source} | Role: ${validatedData.role || 'N/A'} | Size: ${validatedData.companySize || 'N/A'}`,
+      clientIp: identifier,
+    })
 
     if (!emailResult.sent && !persisted) {
       return NextResponse.json(
