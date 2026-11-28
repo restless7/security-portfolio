@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Github, Instagram, Lock, Mail, Shield, Terminal } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Lock, Mail, MessageCircle, Shield, Terminal } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -158,6 +158,15 @@ export function Footer() {
               aria-label="GitHub Profile (restless7)"
             >
               <Github className="w-4 h-4" />
+            </Link>
+            <Link
+              href="https://wa.me/573024816706"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#94A3B8] hover:text-[#EFF2F2] transition-colors p-1.5 rounded border border-transparent hover:border-[#1E2B3A]"
+              aria-label="WhatsApp (+57 302 481 6706)"
+            >
+              <MessageCircle className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"

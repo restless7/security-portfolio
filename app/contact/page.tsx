@@ -17,6 +17,7 @@ import {
   Instagram,
   Lock,
   Mail,
+  MessageCircle,
   MessageSquare,
   Send,
   Shield,
@@ -413,6 +414,20 @@ export default function ContactPage() {
                     className="font-mono text-xs text-[#EFF2F2] hover:text-[#8FD3FF] break-all"
                   >
                     sebastian.garciacasanova@gmail.com
+                  </a>
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#8FD3FF]">
+                    WhatsApp
+                  </p>
+                  <a
+                    href="https://wa.me/573024816706"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-[#EFF2F2] hover:text-[#8FD3FF]"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-[#2F8CFF]" />
+                    +57 302 481 6706
                   </a>
                 </div>
                 <div>
