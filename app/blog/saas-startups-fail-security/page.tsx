@@ -176,6 +176,14 @@ if (req.user && await canAccessTenantResource(req.user.id, req.params.customerId
 ];`}
             </pre>
             <div className="pt-2 flex flex-wrap gap-4">
+              <a
+                href="https://www.apexaisolutions.dev/book?source=sentineldev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-[#8FD3FF] underline decoration-[#2F8CFF] underline-offset-4 hover:text-white"
+              >
+                Need this built for your company? Book an Architecture Call →
+              </a>
               <Link
                 href="/security-posture"
                 className="font-mono text-xs text-[#EFF2F2] underline decoration-[#537E80] underline-offset-4 hover:text-[#8FD3FF]"

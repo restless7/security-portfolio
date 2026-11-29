@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ArrowLeft,
+  ArrowUpRight,
   ChevronDown,
   ChevronUp,
   Cpu,
@@ -606,17 +607,20 @@ export default function ProjectsPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href="https://www.apexaisolutions.dev/book?source=sentineldev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-[#EFF2F2] px-5 py-2.5 text-sm font-semibold text-[#0B1119] hover:bg-white transition-colors inline-flex items-center gap-1.5"
+            >
+              Book an Architecture Call
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
             <Link
               href="/contact"
-              className="rounded-md bg-[#EFF2F2] px-5 py-2.5 text-sm font-semibold text-[#0B1119] hover:bg-white transition-colors"
-            >
-              Get in Touch
-            </Link>
-            <Link
-              href="/services"
               className="rounded-md border border-[#1E2B3A] bg-[#0B1119] px-5 py-2.5 text-sm font-medium text-[#EFF2F2] hover:border-[#2F8CFF]/70 transition-colors"
             >
-              Collaboration Approach
+              Direct Inquiry
             </Link>
           </div>
         </div>
